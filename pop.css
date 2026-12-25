@@ -1,0 +1,51 @@
+#sound{position:absolute;z-index:6;top:max(22px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);margin-left:0;padding:0 12px;gap:5px;translate:-50% 0;transform:none}
+main[data-stage=game] #sound,main[data-stage=results] #sound{left:auto;right:2%;translate:none}
+#rays,#weather{position:absolute;pointer-events:none;inset:0;z-index:-4}
+#rays{inset:-24%;mask-image:radial-gradient(ellipse,black 30%,transparent 70%);background:repeating-conic-gradient(#fff2 0deg 5deg,transparent 5deg 20deg);animation:spin 44s linear infinite}
+#weather{z-index:-3;transition:opacity .35s;opacity:0}
+main:before{animation:tiles 5s infinite linear}
+#decor b:nth-child(odd){animation:twinkle 2.6s infinite alternate ease-in-out}
+#decor b:nth-child(even){animation:float 4.2s infinite alternate ease-in-out}
+#bubble{animation:thump 2.4s ease-in-out infinite}
+.go{overflow:hidden;animation:thump 2s infinite}
+.go:after{animation:twinkle 1.45s infinite alternate}
+#face,#award{background:url(stickers.webp) no-repeat;background-size:500% 400%;aspect-ratio:1}
+#award{width:min(19svh,158px);margin:-12px auto 5px;animation:bob 1.4s infinite alternate}
+#face{position:absolute;width:20%;right:2%;bottom:2%;animation:wave .85s infinite alternate ease-in-out}
+#screen #sfx{display:none}
+#screen:is(.win,.loss){display:flex;align-items:center;justify-content:flex-start}
+#screen:is(.win,.loss) #face{width:min(43%,30svh);right:2%;bottom:9%;animation:jump .58s cubic-bezier(.15,1.6,.35,1) both}
+#screen:is(.win,.loss) #flash{width:56%;text-align:center;margin:0;white-space:nowrap;font-size:clamp(26px,8vw,64px);transform:rotate(-8deg);text-shadow:0 4px white;letter-spacing:-.05em}
+#screen:is(.win,.loss) #sfx{display:block;position:absolute;left:8%;top:24%;font-size:clamp(16px,4vw,26px);background:var(--ink);color:#fff;padding:3px 12px;border-radius:15px;rotate:-8deg;animation:jump .36s .08s backwards}
+#screen:is(.win,.loss) #hint{top:4%;text-shadow:0 2px white}
+#screen.win #sub{color:#a00d64;bottom:9%;width:57%;font-size:clamp(20px,4svh,40px);-webkit-text-stroke:1px}
+#screen.loss #sub{background:#fff;bottom:3%;padding:4px;font-size:clamp(13px,3.7vw,19px)}
+#screen.loss #flash{color:#5936ad;transform:rotate(6deg)}
+#screen.loss #face{animation:droop .75s both;bottom:15%}
+#screen.loss{background:linear-gradient(#bda5f8,#edeaff)}
+#screen.win{background:repeating-conic-gradient(at 30% 50%,#fff5 0deg 10deg,transparent 10deg 20deg),#ffec40}
+#choices button.hit{animation:thump .65s infinite}
+#choices button.miss{animation:shake .4s}
+main[data-heat="1"] #weather{opacity:.36;background:linear-gradient(45deg,#ffdd00,#ff40ac,#31e2ff)}
+main[data-heat="2"] #weather,main[data-heat="3"] #weather{opacity:.63;background:linear-gradient(120deg,#ff39b3,#fede1c,#ff62b9,#9254ff,#50ffff);background-size:250% 200%;animation:rainbow 5s infinite alternate}
+main[data-heat="3"] #rays{animation-duration:19s}
+main:is([data-heat="2"],[data-heat="3"]) #screen.win{box-shadow:0 8px var(--ink),0 0 0 10px white,0 0 55px 24px #ffef0e}
+main[data-mood=happy] #decor{animation:thump .55s 2}
+main[data-mood=sad] #weather{opacity:1;background:repeating-linear-gradient(115deg,transparent 0 18px,#ffffff35 18px 21px,transparent 21px 42px),linear-gradient(#60629b,#a4afdf);animation:rain .95s linear infinite}
+main[data-mood=sad]:before,main[data-mood=sad] #decor{filter:grayscale(1);opacity:.45}
+main[data-mood=sad] #decor b{animation:droop 1s both}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes tiles{to{background-position:140px 0}}
+@keyframes float{to{translate:12px -25px;rotate:25deg}}
+@keyframes twinkle{from{opacity:.48;scale:.77}to{opacity:1;scale:1.13;rotate:-14deg}}
+@keyframes thump{50%{scale:1.035}}
+@keyframes wave{to{rotate:6deg;translate:0 -6px}}
+@keyframes jump{from{translate:35% 35%;scale:.3;opacity:0;rotate:15deg}to{scale:1;rotate:-4deg}}
+@keyframes droop{from{translate:0 -30px;opacity:0}to{translate:0 5px;rotate:6deg}}
+@keyframes shake{25%,75%{translate:-9px 0}50%{translate:8px 0}}
+@keyframes rainbow{to{background-position:100% 100%}}
+@keyframes rain{to{background-position:0 99.4px,0 0}}
+@media(max-width:760px){#sound{top:max(14px,env(safe-area-inset-top));padding:0 7px;font-size:13px}#sound svg{width:21px}#sound span{display:none}#sound[aria-pressed=false]{background:#daceee}#board{margin-top:40px}#screen:is(.win,.loss){padding:8px}#screen:is(.win,.loss) #flash{font-size:8vw}#screen:is(.win,.loss) #sfx{top:22%}#screen.win #sub{bottom:13%}#award{width:min(17svh,135px)}}
+@media(max-height:740px){main[data-stage=game] #sound,main[data-stage=results] #sound{top:7px;height:35px}#board{margin-top:42px;gap:13px}#screen{height:32svh;min-height:190px}#choices button{height:11svh}#screen:is(.win,.loss) #sfx{top:20%;font-size:16px}#screen:is(.win,.loss) #flash{font-size:min(8vw,7svh)}}
+@media(max-height:580px) and (orientation:landscape){#sound{top:7px;left:27%}#award{display:none}#choices button{height:100%}#screen:is(.win,.loss) #flash{font-size:4vw}#board{margin-top:26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

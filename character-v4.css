@@ -1,0 +1,47 @@
+#girl{aspect-ratio:1;animation:breathing 3.4s ease-in-out infinite;transform-origin:50% 90%}
+#mimi{display:block;width:100%;height:100%;padding:0;background:none;border:none;box-shadow:none;translate:none;transform-origin:48% 75%}
+#mimi img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;opacity:0}
+#mimi .baseFrame{opacity:1}
+#mimi.wink .winkFrame,#mimi.closed .blinkFrame,#mimi.smile .smileFrame{opacity:1}
+#mimi .winkFrame,#mimi .blinkFrame{clip-path:polygon(26% 28%,48% 21%,63% 29%,63% 43%,47% 45%,38% 51%,24% 50%)}
+#mimi .smileFrame{clip-path:ellipse(8% 7.6% at 48% 52%)}
+#mimi i{position:absolute;left:31.9%;top:39%;color:white;font:normal min(3vw,4svh)/1 Arial;animation:glint 2s infinite;filter:drop-shadow(0 0 4px #fff)}
+#mimi.closed i{visibility:hidden}
+#mimi b,#face b,#award b{position:absolute;pointer-events:none;color:#ff2888;font-family:Arial;font-weight:1000;-webkit-text-stroke:1px white;text-shadow:0 3px #461263;line-height:1;animation:soar 1s ease-out both}
+#mimi b{font-size:clamp(23px,4vw,64px)}
+#face,#award{container-type:inline-size;transform-origin:50% 90%}
+#award{position:relative}
+#face b,#award b{font-size:20cqw}
+#screen.win #face{animation:jump .4s cubic-bezier(.15,1.6,.35,1) both,cheer .42s .4s ease-in-out 2}
+#screen.loss #face{animation:droop .46s both,sob .36s .48s 4}
+#screen.loss #face[data-pose="15"]{animation:droop .7s both,breathing 1.2s infinite}
+#screen.loss #face[data-pose="12"]{animation:droop .38s both,dizzy .48s .4s infinite}
+#award[data-pose="19"]{animation:cheer .78s infinite}
+@keyframes glint{0%,65%,100%{scale:0;opacity:0}78%{scale:1;opacity:1;rotate:70deg}90%{scale:.35;rotate:130deg}}
+@keyframes soar{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:translateY(-30%) scale(1.25)}100%{opacity:0;transform:translate(var(--drift),-195%) rotate(28deg)}}
+@keyframes breathing{0%,100%{translate:0 0;rotate:-.65deg}48%{translate:0 -1.5%;rotate:1deg}}
+@keyframes cheer{0%,100%{transform:translateY(0)}35%{transform:translateY(-7%) rotate(-5deg)}70%{transform:translateY(-2%) rotate(4deg)}}
+@keyframes sob{30%{transform:translate(-2%,-2%) rotate(-2deg)}70%{transform:translate(2%,1%) rotate(2deg)}}
+@keyframes dizzy{25%{transform:rotate(8deg)}75%{transform:rotate(-8deg)}}
+@media(max-width:760px){#mimi i{font-size:4vw}}
+@media(prefers-reduced-motion:reduce){#mimi i,#mimi b,#face b,#award b{display:none}}
+#mimi .earTip{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+@media(max-aspect-ratio:11/10){
+ #girl{width:min(83vw,43svh);top:max(11.8svh,78px);right:2%;mask-image:linear-gradient(black 79%,transparent 100%)}
+ #bubble{left:2.5%;font-size:clamp(13px,1.92svh,21px)}
+}
+#mimi{overflow:visible;appearance:none}
+@media(max-aspect-ratio:11/10){
+ #girl{mask-image:none;top:max(10.7svh,75px)}
+ #mimi img{mask-image:linear-gradient(black 79%,transparent 100%)}
+ #logo{width:min(96%,47svh)}
+}
+@media(max-width:390px){
+ header .pill{padding:0 8px;gap:4px}
+ #best{font-size:17px}
+ #sound{left:52%}
+}
+@media(max-width:340px){
+ header .pill{padding:0 6px;font-size:13px}
+ header svg{width:20px}
+}
